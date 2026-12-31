@@ -1,0 +1,15 @@
+name: LockGuard Dependency Review
+description: Offline npm lockfile risk-signal comparison, with a GitHub job summary.
+inputs:
+  before:
+    description: Path to the before package-lock.json snapshot
+    required: true
+  after:
+    description: Path to the after package-lock.json snapshot
+    required: true
+runs:
+  using: node24
+  main: src/lockguard.mjs
+branding:
+  icon: shield
+  color: blue

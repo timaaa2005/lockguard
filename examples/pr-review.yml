@@ -1,0 +1,30 @@
+# Example only: replace LOCKGUARD_COMMIT_SHA with the reviewed full release commit SHA.
+# Copy to .github/workflows/lockguard.yml in a consumer repository.
+name: LockGuard
+on:
+  pull_request:
+    paths:
+      - package-lock.json
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # Default checkout for pull_request is the merge candidate. Read its Git objects,
+      # not worktree symlinks, and never install packages or run scripts from the PR.
+      - name: Extract lockfiles as data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show HEAD^1:package-lock.json > "$RUNNER_TEMP/lockguard-before.json"
+          git show HEAD:package-lock.json > "$RUNNER_TEMP/lockguard-after.json"
+      - uses: timaaa2005/lockguard@LOCKGUARD_COMMIT_SHA
+        with:
+          before: ${{ runner.temp }}/lockguard-before.json
+          after: ${{ runner.temp }}/lockguard-after.json
