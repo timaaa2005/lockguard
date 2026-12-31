@@ -1,4 +1,4 @@
-# Example only: replace LOCKGUARD_COMMIT_SHA with the reviewed full release commit SHA.
+# Copy-ready example pinned to the first successfully tested LockGuard commit.
 # Copy to .github/workflows/lockguard.yml in a consumer repository.
 name: LockGuard
 on:
@@ -24,7 +24,7 @@ jobs:
           set -euo pipefail
           git show HEAD^1:package-lock.json > "$RUNNER_TEMP/lockguard-before.json"
           git show HEAD:package-lock.json > "$RUNNER_TEMP/lockguard-after.json"
-      - uses: timaaa2005/lockguard@LOCKGUARD_COMMIT_SHA
+      - uses: timaaa2005/lockguard@79bf12705c5fb2a6c2c7ae276ed05f6ddd08a90b
         with:
           before: ${{ runner.temp }}/lockguard-before.json
           after: ${{ runner.temp }}/lockguard-after.json

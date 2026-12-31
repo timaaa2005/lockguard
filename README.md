@@ -39,9 +39,9 @@ Replace the two example paths with your own before/after `package-lock.json` sna
 
 ## Use in GitHub Actions
 
-See [the PR workflow example](examples/pr-review.yml). Copy it to `.github/workflows/lockguard.yml` and replace the release commit placeholder with the verified full commit SHA before running. The example uses read-only repository permission, Git-object snapshots (`HEAD^1` vs the merge candidate), no secrets, and no dependency install or execution of PR scripts. It deliberately fails if a root lockfile is missing; new/deleted locks require manual review. Keep untrusted workflows away from privileged runners and secrets; protect workflow changes through normal repository review.
+See [the PR workflow example](examples/pr-review.yml). Copy it to `.github/workflows/lockguard.yml` and review the full commit SHA pinned in the example before running. The example uses read-only repository permission, Git-object snapshots (`HEAD^1` vs the merge candidate), no secrets, and no dependency install or execution of PR scripts. It deliberately fails if a root lockfile is missing; new/deleted locks require manual review. Keep untrusted workflows away from privileged runners and secrets; protect workflow changes through normal repository review.
 
-Alternatively pass two local snapshot paths to the Action via its `before` and `after` inputs. Findings are written to the job summary and cause a failed step, so the reviewer can decide whether to accept them. If LockGuard itself is not yet published, use the local CLI while reviewing the prototype.
+Alternatively pass two local snapshot paths to the Action via its `before` and `after` inputs. Findings are written to the job summary and cause a failed step, so the reviewer can decide whether to accept them. The example pins the first successfully tested commit.
 
 ## Limits and safety
 
@@ -50,7 +50,7 @@ Alternatively pass two local snapshot paths to the Action via its `before` and `
 - Install scripts are reported from `hasInstallScript`; the tool does not read their bodies. Changes in script content with otherwise unchanged metadata cannot be detected.
 - No vulnerability database, package provenance, malware analysis, or guarantee of safety. Use established vulnerability/provenance checks alongside this tool.
 - 32 MiB input limit, up to 200 finding details displayed (total count and counts by signal retained). Source URLs and integrity strings are not printed; package paths are rendered with restricted characters. Treat reports as potentially sensitive nonetheless, especially private package names.
-- The CI configuration is prepared; until a hosted run succeeds, the integration is considered locally tested only.
+- The [initial GitHub Actions run](https://github.com/timaaa2005/lockguard/actions/runs/52998196586) passed both the tests and a smoke test of the Action. The consumer PR workflow example is not yet hosted-tested.
 
 ## Development
 
